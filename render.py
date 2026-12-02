@@ -5,6 +5,7 @@ from pathlib import Path
 DIST = Path(__file__).resolve().parent / 'dist'
 EMAIL = 'lulu01cai@connect.hku.hk'
 ADVISOR = 'https://yanchaoyang.github.io/'
+SCHOLAR = 'https://scholar.google.com/citations?user=ezNJlh4AAAAJ'
 GITHUB = 'https://github.com/lulucai435'
 OPENREVIEW = 'https://openreview.net/profile?id=~Lulu_Cai1'
 PAPERS = [
@@ -127,7 +128,7 @@ def render(lang):
 <section class="profile" aria-labelledby="name"><img class="portrait" src="assets/lulu-cai.webp" width="1200" height="1200" fetchpriority="high" alt="{local('蔡璐璐的肖像','Portrait of Lulu Cai')}">
 <div class="bio"><h1 id="name">{name} <span lang="{local('en','zh-CN')}">{other_name}</span></h1>
 <p>{bio}</p><p>{research}</p>
-<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}</div></div></section>
+<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('Google Scholar', SCHOLAR)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}</div></div></section>
 <section class="section" id="news" aria-labelledby="news-title"><h2 id="news-title">{news_heading}</h2>
 <ul class="news-list">{news_rows}</ul></section>
 <section class="section" id="publications"><h2>{headings[0]}</h2><div class="papers">{publications}</div></section>
