@@ -1,6 +1,6 @@
 # Lulu Cai · 蔡璐璐
 
-Lulu Cai’s bilingual academic homepage presents her research, publications and academic service at the University of Hong Kong. [Visit the homepage](https://lulu-cai-research.frankmoat33.chatgpt.site).
+Lulu Cai’s bilingual academic homepage presents her research, publications and academic service at the University of Hong Kong. [Visit the homepage](https://lulucai435.github.io/).
 
 ## Run locally
 
