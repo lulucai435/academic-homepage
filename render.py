@@ -74,6 +74,16 @@ def render(lang):
     def local(zh, english):
         return english if en else zh
     title = local('蔡璐璐 · 学术主页', 'Lulu Cai · Academic Homepage')
+    cv_files = [
+        ('zh-CN', 'Lulu_Cai_CV_CN.pdf', local('下载中文简历（PDF）', 'Download Chinese CV (PDF)')),
+        ('en', 'Lulu_Cai_CV_EN.pdf', local('下载英文简历（PDF）', 'Download English CV (PDF)')),
+    ]
+    if en:
+        cv_files.reverse()
+    cv_links = ' '.join(
+        f'<a href="cv/{filename}" download="{filename}" type="application/pdf" hreflang="{code}">{label}</a>'
+        for code, filename, label in cv_files
+    )
     name = local('蔡璐璐', 'Lulu Cai')
     other_name = local('Lulu Cai', '蔡璐璐')
     headings = [local('研究论文','Publications'),local('教育背景','Education'),local('学术服务','Academic Service')]
@@ -128,7 +138,8 @@ def render(lang):
 <section class="profile" aria-labelledby="name"><img class="portrait" src="assets/lulu-cai.webp" width="1200" height="1200" fetchpriority="high" alt="{local('蔡璐璐的肖像','Portrait of Lulu Cai')}">
 <div class="bio"><h1 id="name">{name} <span lang="{local('en','zh-CN')}">{other_name}</span></h1>
 <p>{bio}</p><p>{research}</p>
-<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('Google Scholar', SCHOLAR)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}</div></div></section>
+<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('Google Scholar', SCHOLAR)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}</div>
+<div class="contact">{cv_links}</div></div></section>
 <section class="section" id="news" aria-labelledby="news-title"><h2 id="news-title">{news_heading}</h2>
 <ul class="news-list">{news_rows}</ul></section>
 <section class="section" id="publications"><h2>{headings[0]}</h2><div class="papers">{publications}</div></section>
