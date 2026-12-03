@@ -11,6 +11,7 @@ ADVISOR = 'https://yanchaoyang.github.io/'
 SCHOLAR = 'https://scholar.google.com/citations?user=ezNJlh4AAAAJ'
 GITHUB = 'https://github.com/lulucai435'
 OPENREVIEW = 'https://openreview.net/profile?id=~Lulu_Cai1'
+LINKEDIN = 'https://www.linkedin.com/in/lulu-cai-hku'
 PAPERS = [
     {
         'slug': 'hyper-inrs', 'alt_zh': '不同方法生成的人脸图像和三维椅子与真实样本的对比',
@@ -148,7 +149,7 @@ def render(lang):
 <section class="profile" aria-labelledby="name"><img class="portrait" src="assets/lulu-cai.webp" width="1200" height="1200" fetchpriority="high" alt="{local('蔡璐璐的肖像','Portrait of Lulu Cai')}">
 <div class="bio"><h1 id="name">{name} <span lang="{local('en','zh-CN')}">{other_name}</span></h1>
 <p>{bio}</p><p>{research}</p>
-<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('Google Scholar', SCHOLAR)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}</div>
+<div class="contact">{link(EMAIL,'mailto:'+EMAIL)}{link('Google Scholar', SCHOLAR)}{link('GitHub', GITHUB)}{link('OpenReview', OPENREVIEW)}{link('LinkedIn', LINKEDIN)}</div>
 <div class="contact">{cv_links}</div></div></section>
 <section class="section" id="news" aria-labelledby="news-title"><h2 id="news-title">{news_heading}</h2>
 <ul class="news-list">{news_rows}</ul></section>
