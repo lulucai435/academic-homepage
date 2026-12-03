@@ -3,6 +3,9 @@ from html import escape
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent / 'dist'
+HOMEPAGE = 'https://lulucai435.github.io/'
+ENGLISH_PAGE = HOMEPAGE + 'en.html'
+ELEC3544 = 'https://yangliu.mit.edu/course/elec3544_fall2026/'
 EMAIL = 'lulu01cai@connect.hku.hk'
 ADVISOR = 'https://yanchaoyang.github.io/'
 SCHOLAR = 'https://scholar.google.com/citations?user=ezNJlh4AAAAJ'
@@ -73,7 +76,9 @@ def render(lang):
     en = lang == 'en'
     def local(zh, english):
         return english if en else zh
-    title = local('蔡璐璐 · 学术主页', 'Lulu Cai · Academic Homepage')
+    title = local('蔡璐璐（Lulu Cai）｜香港大学电机与计算机工程系博士生',
+                  'Lulu Cai | PhD Student at the University of Hong Kong')
+    canonical = ENGLISH_PAGE if en else HOMEPAGE
     cv_files = [
         ('zh-CN', 'Lulu_Cai_CV_CN.pdf', local('下载中文简历（PDF）', 'Download Chinese CV (PDF)')),
         ('en', 'Lulu_Cai_CV_EN.pdf', local('下载英文简历（PDF）', 'Download English CV (PDF)')),
@@ -100,7 +105,9 @@ def render(lang):
                 f'I am a PhD student in the Department of Electrical and Computer Engineering at the University of Hong Kong, advised by {advisor}. I received my bachelor’s degree in Automation from Zhejiang University.')
     research = local('我的研究兴趣包括机器人操作与三维视觉。过去的工作涉及从图像估计相机位姿、重建三维场景，以及用超网络生成隐式神经表示。',
                      'My research interests include robot manipulation and 3D vision. My work explores how to estimate camera poses from images, reconstruct 3D scenes, and generate implicit neural representations with hypernetworks.')
-    desc = local('蔡璐璐，香港大学博士生。研究方向包括机器人操作、三维视觉与隐式神经表示。', 'Lulu Cai is a PhD student at the University of Hong Kong studying robot manipulation, 3D vision, and implicit neural representations.')
+    desc = local('蔡璐璐（Lulu Cai）是香港大学电机与计算机工程系博士生，研究方向包括机器人操作、三维视觉与隐式神经表示。',
+                 'Lulu Cai is a PhD student in Electrical and Computer Engineering at the University of Hong Kong. Her research interests include robot manipulation, 3D vision, and implicit neural representations.')
+    course = link('ELEC3544 · Data Science with Foundation Models', ELEC3544)
     hyper = link('Hyper-INRs', 'https://arxiv.org/abs/2611.10509')
     award = link('ICML 2026 Gold Reviewer', 'https://icml.cc/Conferences/2026/ProgramCommittee')
     profusion = link('PROFusion', '#profusion')
@@ -127,7 +134,10 @@ def render(lang):
 <html lang="{local('zh-CN','en')}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#f9fafb">
-<link rel="alternate" hreflang="zh-CN" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="zh-CN" href="{HOMEPAGE}"><link rel="alternate" hreflang="en" href="{ENGLISH_PAGE}">
+<link rel="alternate" hreflang="x-default" href="{HOMEPAGE}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="assets/monogram.png"><link rel="stylesheet" href="style.css">
 <script src="language.js" defer></script>
 </head><body id="top"><a class="skip" href="#main">{local('跳到正文','Skip to content')}</a>
@@ -145,6 +155,7 @@ def render(lang):
 <section class="section" id="publications"><h2>{headings[0]}</h2><div class="papers">{publications}</div></section>
 <section class="section" id="education"><h2>{headings[1]}</h2><dl>{degree_rows}</dl></section>
 <section class="section service" id="service"><h2>{headings[2]}</h2>
+<p><strong>{local('课程助教','Teaching Assistant')}</strong><span>{course}{local('，香港大学，2026 年秋季', ', HKU, Fall 2026')}</span></p>
 <p><strong>{local('会议审稿','Conference reviewer')}</strong><span>ICML, AAAI, ICRA, CVPR</span></p>
 <p><strong>{local('审稿荣誉','Recognition')}</strong><span lang="en">ICML 2026 Gold Reviewer</span></p></section>
 </main></body></html>
