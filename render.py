@@ -101,8 +101,8 @@ def render(lang):
         selected = ' aria-current="page"' if code == local('zh-CN', 'en') else ''
         languages.append(f'<a href="{url}" lang="{code}" hreflang="{code}"{selected}>{label}</a>')
     advisor = link('Yanchao Yang', ADVISOR)
-    bio = local(f'我是香港大学电机与计算机工程系博士生，导师是 {advisor} 教授。本科毕业于浙江大学，主修自动化。',
-                f'I am a PhD student in the Department of Electrical and Computer Engineering at the University of Hong Kong, advised by {advisor}. I received my bachelor’s degree in Automation from Zhejiang University.')
+    bio = local(f'我是香港大学电机与计算机工程系博士生，导师是 {advisor} 教授。本科毕业于浙江大学，主修 CSE。',
+                f'I am a PhD student in the Department of Electrical and Computer Engineering at the University of Hong Kong, advised by {advisor}. I received my bachelor’s degree in CSE from Zhejiang University.')
     research = local('我的研究兴趣包括机器人操作与三维视觉。过去的工作涉及从图像估计相机位姿、重建三维场景，以及用超网络生成隐式神经表示。',
                      'My research interests include robot manipulation and 3D vision. My work explores how to estimate camera poses from images, reconstruct 3D scenes, and generate implicit neural representations with hypernetworks.')
     desc = local('蔡璐璐（Lulu Cai）是香港大学电机与计算机工程系博士生，研究方向包括机器人操作、三维视觉与隐式神经表示。',
@@ -128,7 +128,7 @@ def render(lang):
     publications = '\n'.join(publication(p, lang) for p in PAPERS)
     dates = local('2024.09 至今','Sep 2024 – present'),local('2020.09 – 2024.06','Sep 2020 – Jun 2024')
     schools = local('香港大学','The University of Hong Kong'),local('浙江大学','Zhejiang University')
-    degrees = local('电机与计算机工程 · 博士在读','PhD in Electrical and Computer Engineering, in progress'),local('自动化 · 工学学士','BEng in Automation')
+    degrees = local('电机与计算机工程 · 博士在读','PhD in Electrical and Computer Engineering, in progress'),local('CSE · 工学学士','BEng in CSE')
     degree_rows = ''.join(f'<div class="edu-row"><dt>{school}</dt><dd>{degree}</dd><dd class="dates">{date}</dd></div>' for school, degree, date in zip(schools,degrees,dates))
     return f'''<!doctype html>
 <html lang="{local('zh-CN','en')}"><head>
